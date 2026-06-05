@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow Board</title>
+  <link rel="stylesheet" href="../static/css/styles.css">
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <header class="navbar">
+      <a href="{{url_for('index')}}" class="brand">TaskFlow</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="{{url_for('home')}}">Dashboard</a>
+        <a href="{{url_for('create_board')}}">Boards</a>
+        <a href="{{url_for('reports_overview')}}">Reports</a>
+      </nav>
+      <div class="nav-actions">
+        {%if 'user_id' not in session%}
+        <a href="{{url_for('login')}}" class="button button-ghost">Login</a>
+
+        <a href="{{url_for('register')}}" class="button button-ghost">Register</a>
+        {%else%}
+        <a href="{{url_for('logout')}}" class="button button-ghost">Logout</a>
+        {%endif%}
+      </div>
+    </header>
+
+    <div class="layout">
+
+      {% block aside %}
+
+      <aside class="sidebar">
+        <p class="sidebar-title">Workspace</p>
+        <a href="{{ url_for('reports_overview') }}" class="sidebar-link active">Overview</a>
+        <a href="{{ url_for('reports_active_boards') }}" class="sidebar-link">Active Boards</a>
+        <a href="{{ url_for('reports_my_tasks') }}" class="sidebar-link">My Tasks</a>
+        <a href="{{ url_for('reports_settings') }}" class="sidebar-link">Settings</a>
+      </aside>
+      {% endblock %}
+
+
+      {%block main%}
+
+      <main class="main-content">
+        <section class="page-header">
+          <p class="eyebrow">Frontend scaffold</p>
+          <h1>Reusable Application Layout</h1>
+          <p>This area is reserved for page-specific content.</p>
+        </section>
+        {%endblock%}
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+
+    <footer class="footer">
+      <p>&copy; 2026 TaskFlow. Frontend template only.</p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Task | TaskFlow</title>
+    <link rel="stylesheet" href="../static/css/styles.css">
+</head>
+<body>
+
+<main class="auth-page">
+    <section class="form-panel wide-form">
+        <p class="eyebrow">Board details</p>
+        <h1>Edit Board</h1>
+
+        <form action="{{url_for('edit_board', board_id=board.id)}}" method="POST" class="stacked-form">
+            <label for="board-name">Board name</label>
+            <input type="text" id="board-name" name="board_name" value="{{board.board_name}}">
+            <label for="board-description">Description</label>
+            <input type="text" id="board-description" name="board_description" value="{{board.board_description}}">
+            <label for="board-kicker">Description</label>
+            <input type="text" id="board-kicker" name="board_kicker" value="{{board.board_kicker}}">
+            <button type="submit" class="button button-primary">Save Changes</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

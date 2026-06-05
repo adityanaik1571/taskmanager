@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block aside %}
+<aside class="sidebar">
+    <p class="sidebar-title">Reports</p>
+    <a href="{{ url_for('reports_overview') }}" class="sidebar-link active">Overview</a>
+    <a href="{{ url_for('reports_active_boards') }}" class="sidebar-link">Active Boards</a>
+    <a href="{{ url_for('reports_my_tasks') }}" class="sidebar-link">My Tasks</a>
+    <a href="{{ url_for('reports_settings') }}" class="sidebar-link">Settings</a>
+</aside>
+{% endblock %}
+
+{% block main %}
+<main class="main-content">
+    <section class="page-header">
+        <p class="eyebrow">Reports</p>
+        <h1>Overview</h1>
+        <p>See the health of your workspace across boards, tasks, and deadlines.</p>
+    </section>
+{% endblock %}
+
+{% block content %}
+    <section class="report-grid" aria-label="Workspace report summary">
+        <article class="summary-card">
+            <strong>{{ report_stats.total_boards }}</strong>
+            <span>Total boards</span>
+        </article>
+        <article class="summary-card">
+            <strong>{{ report_stats.active_boards }}</strong>
+            <span>Active boards</span>
+        </article>
+        <article class="summary-card">
+            <strong>{{ report_stats.total_tasks }}</strong>
+            <span>Total tasks</span>
+        </article>
+        <article class="summary-card warning-summary">
+            <strong>{{ report_stats.in_progress_tasks }}</strong>
+            <span>In progress</span>
+        </article>
+        <article class="summary-card">
+            <strong>{{ report_stats.done_tasks }}</strong>
+            <span>Done</span>
+        </article>
+        <article class="summary-card danger-summary">
+            <strong>{{ report_stats.overdue_tasks }}</strong>
+            <span>Overdue</span>
+        </article>
+    </section>
+
+    <section class="task-list-section">
+        <div class="section-title-row">
+            <h2>Active Boards</h2>
+            <a href="{{ url_for('reports_active_boards') }}" class="button button-small">View All</a>
+        </div>
+        {% if boards %}
+        <div class="board-grid">
+            {% for board in boards[:3] %}
+            <article class="board-card">
+                <div>
+                    <p class="card-kicker">{{ board.board_kicker }}</p>
+                    <h2>{{ board.board_name }}</h2>
+                    <p>{{ board.board_description }}</p>
+                </div>
+                <a href="{{ url_for('board', board_id=board.id) }}" class="button button-secondary">Open Board</a>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="muted-panel">No active boards yet.</p>
+        {% endif %}
+    </section>
+{% endblock %}

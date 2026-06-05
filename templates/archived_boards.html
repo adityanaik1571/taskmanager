@@ -1,0 +1,77 @@
+{% extends 'base.html'%}
+<div class="layout">
+
+    {%block aside%}
+    <aside class="sidebar">
+        <p class="sidebar-title">Workspace</p>
+        <a href="{{ url_for('home') }}" class="sidebar-link">All Boards</a>
+        <a href="{{ url_for('starred_boards') }}" class="sidebar-link">Starred</a>
+        <a href="{{ url_for('archived_boards') }}" class="sidebar-link active">Archived</a>
+    </aside>
+    {%endblock%}
+
+    {%block main%}
+    <main class="main-content">
+        <section class="page-header split-header">
+            <div>
+                <p class="eyebrow">Dashboard</p>
+                <h1>Archived Boards</h1>
+                <p>Review active boards and open the workspace you want to manage.</p>
+            </div>
+            <a href="{{url_for('create_board')}}" class="button button-primary">Create Board</a>
+        </section>
+        {%endblock%}
+
+        {%block content%}
+        <section class="board-grid" aria-label="Board list">
+
+            {% for item in boards %}
+            <article class="board-card">
+                <div>
+                    <p class="card-kicker">{{item.board_kicker}}</p>
+                    <h2>{{item.board_name}}</h2>
+                    <p>{{item.board_description}}</p>
+                </div>
+                <div class="board-top-row">
+                    <h2>{{ item.board_name }}</h2>
+                    <form action="{{ url_for('toggle_star', board_id=item.id) }}"
+                          method="POST">
+                        <button type="submit"
+                                class="star-button">
+                            {% if item.is_starred %}
+                            ★
+                            {% else %}
+                            ☆
+                            {% endif %}
+                        </button>
+                    </form>
+                </div>
+                <form action="{{ url_for('toggle_archive', board_id=item.id) }}"
+                      method="POST">
+                    <button type="submit"
+                            class="button button-small button-danger">
+                        {% if item.is_archived %}
+                        Unarchive
+                        {% else %}
+                        Archive
+                        {% endif %}
+                    </button>
+                </form>
+
+                <div class="stats-row">
+                    <span><strong>{{item.total_tasks}}</strong> Tasks</span>
+                    <span><strong>{{item.active_tasks}}</strong> Active</span>
+                    <span><strong>{{item.done_tasks}}</strong> Done</span>
+                </div>
+                <a href="{{url_for('edit_board', board_id=item.id)}}" class="button button-small">Edit</a>
+                <form action="{{ url_for('delete_board', board_id=item.id) }}" method="POST">
+                    <button type="submit" class="button button-danger">Delete Board</button>
+                </form>
+                <a href="{{url_for('board', board_id=item.id)}}" class="button button-secondary">Open Board</a>
+            </article>
+            {%endfor%}
+
+        </section>
+    </main>
+</div>
+{%endblock%}

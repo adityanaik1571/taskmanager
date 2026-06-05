@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | TaskFlow</title>
+    <link rel="stylesheet" href="../static/css/styles.css">
+</head>
+<body>
+
+<main class="auth-page">
+    <section class="form-panel">
+        <p class="eyebrow">Welcome back</p>
+        <h1>Login</h1>
+        <p class="form-intro">Access your boards and continue managing tasks.</p>
+
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="flash-message {{ category }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+        <form action="{{ url_for('login') }}" method="post" class="stacked-form">
+            <label for="login">Username or email</label>
+            <input type="text" id="login" name="login" placeholder="Enter username or email">
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter password">
+
+            <button type="submit" class="button button-primary">Login</button>
+        </form>
+
+        <p class="form-note">No account yet? <a href="{{url_for('register')}}">Register</a></p>
+    </section>
+</main>
+</body>
+</html>

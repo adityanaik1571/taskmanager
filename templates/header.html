@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | TaskFlow</title>
+  <link rel="stylesheet" href="../static/css/styles.css">
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <header class="navbar">
+      <a href="{{url_for('home')}}" class="brand">TaskFlow</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="{{url_for('home')}}">Dashboard</a>
+        <a href="{{url_for('home')}}">Boards</a>
+        <a href="{{url_for('reports_overview')}}">Reports</a>
+      </nav>
+      <a href="{{url_for('create_board')}}" class="button button-primary">Create Board</a>
+    </header>
+</html>

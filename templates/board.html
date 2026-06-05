@@ -1,0 +1,137 @@
+{%extends 'base.html'%}
+
+<div class="layout">
+
+    {% block aside%}
+    <aside class="sidebar">
+        <p class="sidebar-title">{{board.board_name}}</p>
+        <a href="{{url_for('board', board_id=board.id)}}" class="sidebar-link active">Board</a>
+        <a href="{{url_for('backlog', board_id=board.id)}}" class="sidebar-link">Backlog</a>
+        <a href="{{url_for('timeline', board_id=board.id)}}" class="sidebar-link">Timeline</a>
+    </aside>
+    {%endblock%}
+
+    {%block main%}
+    <main class="main-content">
+        <section class="page-header split-header">
+            <div>
+                <p class="eyebrow">Kanban board</p>
+                <h1>{{board.board_name}}</h1>
+                <p>Track work across each workflow stage.</p>
+            </div>
+            <a href="{{ url_for('create_task', board_id=board.id) }}" class="button button-primary">Create Task</a>
+        </section>
+
+        <section class="kanban-board" aria-label="Task workflow columns">
+            <div class="kanban-column">
+                <div class="column-header">
+                    <h2>To Do</h2>
+                    <span>{{todo_count}}</span>
+                </div>
+                {% for task in board.tasks %}
+                {% if task.status == 'To Do' %}
+
+                <article class="task-card">
+                    <div class="task-card-header">
+                        <h3>{{task.task_title}}</h3>
+                        <span class="priority priority-{{task.priority.lower()}}">{{task.priority}}</span>
+                    </div>
+                    <p>{{task.description}}</p>
+                    <p class="due-date">Due: {{task.due_date.strftime('%B %d %Y')}}</p>
+                    <p class="assigned-user">Assigned to: {{ task.assigned_user.username }}</p>
+                    <div class="task-actions">
+                        <a href="{{ url_for('edit_task', task_id=task.id) }}" class="button button-small">Edit</a>
+                        <form action="{{ url_for('delete_task', task_id=task.id) }}" method="POST">
+                            <button type="submit" class="button button-small button-danger">Delete</button>
+                        </form>
+                        <form action="{{ url_for('move_task', task_id=task.id) }}" method="POST">
+                            <select name="status" class="status-select">
+                                <option disabled selected>Move Status</option>
+                                <option value="To Do">To Do</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Done">Done</option>
+                            </select>
+                            <button type="submit" class="button button-small button-secondary">Update</button>
+                        </form>
+                    </div>
+                </article>
+                {%endif%}
+                {%endfor%}
+            </div>
+
+            <div class="kanban-column">
+                <div class="column-header">
+                    <h2>In Progress</h2>
+                    <span>{{in_progress_count}}</span>
+                </div>
+                {% for task in board.tasks %}
+                {% if task.status == 'In Progress' %}
+
+                <article class="task-card">
+                    <div class="task-card-header">
+                        <h3>{{task.task_title}}</h3>
+                        <span class="priority priority-{{task.priority.lower()}}">{{task.priority}}</span>
+                    </div>
+                    <p>{{task.description}}</p>
+                    <p class="due-date">Due: {{task.due_date.strftime('%B %d %Y')}}</p>
+                    <p class="assigned-user">Assigned to: {{ task.assigned_user.username }}</p>
+                    <div class="task-actions">
+                        <a href="{{ url_for('edit_task', task_id=task.id) }}" class="button button-small">Edit</a>
+                        <form action="{{ url_for('delete_task', task_id=task.id) }}" method="POST">
+                            <button type="submit" class="button button-small button-danger">Delete</button>
+                        </form>
+                        <form action="{{ url_for('move_task', task_id=task.id) }}" method="POST">
+                            <select name="status" class="status-select">
+                                <option disabled selected>Move Status</option>
+                                <option value="To Do">To Do</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Done">Done</option>
+                            </select>
+                            <button type="submit" class="button button-small button-secondary">Update</button>
+                        </form>
+                    </div>
+                </article>
+                {%endif%}
+                {%endfor%}
+            </div>
+
+            <div class="kanban-column">
+                <div class="column-header">
+                    <h2>Done</h2>
+                    <span>{{done_count}}</span>
+                </div>
+                {% for task in board.tasks %}
+                {% if task.status == 'Done' %}
+
+                <article class="task-card">
+                    <div class="task-card-header">
+                        <h3>{{task.task_title}}</h3>
+                        <span class="priority priority-{{task.priority.lower()}}">{{task.priority}}</span>
+                    </div>
+                    <p>{{task.description}}</p>
+                    <p class="due-date">Due: {{task.due_date.strftime('%B %d %Y')}}</p>
+                    <p class="assigned-user">Assigned to: {{ task.assigned_user.username }}</p>
+                    <div class="task-actions">
+                        <a href="{{ url_for('edit_task', task_id=task.id) }}" class="button button-small">Edit</a>
+                        <form action="{{ url_for('delete_task', task_id=task.id) }}" method="POST">
+                            <button type="submit" class="button button-small button-danger">Delete</button>
+                        </form>
+                        <form action="{{ url_for('move_task', task_id=task.id) }}" method="POST">
+                            <select name="status" class="status-select">
+                                <option disabled selected>Move Status</option>
+                                <option value="To Do">To Do</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Done">Done</option>
+                            </select>
+                            <button type="submit" class="button button-small button-secondary">Update</button>
+                        </form>
+                    </div>
+                </article>
+                {%endif%}
+                {%endfor%}
+            </div>
+
+        </section>
+    </main>
+    {%endblock%}
+</div>

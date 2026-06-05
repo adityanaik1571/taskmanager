@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Board | TaskFlow</title>
+  <link rel="stylesheet" href="../static/css/styles.css">
+</head>
+<body>
+
+  <main class="auth-page">
+    <section class="form-panel">
+      <p class="eyebrow">New workspace</p>
+      <h1>Create Board</h1>
+      <p class="form-intro">Add a board for a sprint, roadmap, launch, or personal workflow.</p>
+
+      <form action="{{url_for('create_board')}}" method="post" class="stacked-form">
+        <label for="board-name">Board name</label>
+        <input type="text" id="board-name" name="board_name" placeholder="Example: Platform Sprint">
+        <label for="board-description">Board Description</label>
+        <input type="text" id="board-description" name="board_description" placeholder="Example: API cleanup, dashboard polish, and deployment follow-up.">
+        <label for="board-kicker">Board Kicker</label>
+        <input type="text" id="board-kicker" name="board_kicker" placeholder="Example: Engineering/Design">
+
+        <button type="submit" class="button button-primary">Create Board</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

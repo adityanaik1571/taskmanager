@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+
+{% block aside %}
+<aside class="sidebar">
+    <p class="sidebar-title">{{ board.board_name }}</p>
+
+    <a href="{{ url_for('board', board_id=board.id) }}"
+       class="sidebar-link">
+        Board
+    </a>
+
+    <a href="{{ url_for('backlog', board_id=board.id) }}"
+       class="sidebar-link active">
+        Backlog
+    </a>
+
+    <a href="{{ url_for('timeline', board_id=board.id) }}"
+       class="sidebar-link">
+        Timeline
+    </a>
+</aside>
+{% endblock %}
+{% block main %}
+<main class="main-content">
+    <section class="page-header split-header">
+        <div>
+            <p class="eyebrow">Backlog</p>
+            <h1>{{ board.board_name }}</h1>
+            <p>
+                Store upcoming work, ideas, and tasks that are
+                not yet in active workflow stages.
+            </p>
+        </div>
+        <a href="{{ url_for('create_task', board_id=board.id) }}"
+           class="button button-primary">
+            Create Task
+        </a>
+    </section>
+    <section class="backlog-summary">
+        <article class="summary-card danger-summary">
+            <strong>{{ overdue_tasks|length }}</strong>
+            <span>Overdue</span>
+        </article>
+        <article class="summary-card warning-summary">
+            <strong>{{ upcoming_tasks|length }}</strong>
+            <span>Due this week</span>
+        </article>
+        <article class="summary-card">
+            <strong>{{ backlog_tasks|length }}</strong>
+            <span>Total tasks</span>
+        </article>
+    </section>
+
+    <section class="task-list-section">
+        <div class="section-title-row">
+            <h2>Overdue Tasks</h2>
+        </div>
+        {% if overdue_tasks %}
+        <div class="task-list">
+            {% for task in overdue_tasks %}
+            <article class="task-card compact-task-card">
+                <div class="task-card-header">
+                    <h3>{{ task.task_title }}</h3>
+                    <span class="priority priority-{{ task.priority.lower() }}">{{ task.priority }}</span>
+                </div>
+                <p>{{ task.description }}</p>
+                <p class="due-date">Due: {{ task.due_date.strftime('%B %d %Y') }}</p>
+                <a href="{{ url_for('edit_task', task_id=task.id) }}" class="button button-small">Edit</a>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="muted-panel">No overdue tasks.</p>
+        {% endif %}
+    </section>
+
+    <section class="task-list-section">
+        <div class="section-title-row">
+            <h2>Upcoming Deadlines</h2>
+        </div>
+        {% if upcoming_tasks %}
+        <div class="task-list">
+            {% for task in upcoming_tasks %}
+            <article class="task-card compact-task-card">
+                <div class="task-card-header">
+                    <h3>{{ task.task_title }}</h3>
+                    <span class="priority priority-{{ task.priority.lower() }}">{{ task.priority }}</span>
+                </div>
+                <p>{{ task.description }}</p>
+                <p class="due-date">Due: {{ task.due_date.strftime('%B %d %Y') }}</p>
+                <a href="{{ url_for('edit_task', task_id=task.id) }}" class="button button-small">Edit</a>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="muted-panel">No tasks due in the next 7 days.</p>
+        {% endif %}
+    </section>
+
+    <section class="backlog-wrapper task-list-section">
+        <div class="section-title-row">
+            <h2>All Board Tasks</h2>
+        </div>
+        {% if backlog_tasks %}
+        {% for task in backlog_tasks %}
+        <article class="task-card backlog-card">
+            <div class="task-card-header">
+                <h3>{{ task.task_title }}</h3>
+                <span class="priority priority-{{ task.priority.lower() }}">
+                        {{ task.priority }}
+                    </span>
+            </div>
+            <p>{{ task.description }}</p>
+            <p class="due-date">
+                Due:
+                {% if task.due_date %}
+                {{ task.due_date.strftime('%B %d %Y') }}
+                {% else %}
+                No due date
+                {% endif %}
+            </p>
+            <div class="task-actions">
+                <a href="{{ url_for('edit_task', task_id=task.id) }}"
+                   class="button button-small">
+                    Edit
+                </a>
+                <form action="{{ url_for('delete_task', task_id=task.id) }}"
+                      method="POST">
+                    <button type="submit"
+                            class="button button-small button-danger">
+                        Delete
+                    </button>
+                </form>
+            </div>
+            <form action="{{ url_for('move_task', task_id=task.id) }}"
+                  method="POST"
+                  class="move-status-form">
+                <select name="status"
+                        class="status-select">
+                    <option disabled selected>
+                        Move Status
+                    </option>
+                    <option value="To Do">
+                        To Do
+                    </option>
+                    <option value="In Progress">
+                        In Progress
+                    </option>
+                    <option value="Done">
+                        Done
+                    </option>
+                </select>
+                <button type="submit"
+                        class="button button-small button-secondary">
+                    Update
+                </button>
+            </form>
+        </article>
+        {% endfor %}
+        {% else %}
+        <section class="empty-state">
+            <h2>No backlog tasks yet</h2>
+            <p>
+                Create tasks and keep them here until they are
+                ready to enter the workflow.
+            </p>
+            <a href="{{ url_for('create_task', board_id=board.id) }}"
+               class="button button-primary">
+                Create First Task
+            </a>
+        </section>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}

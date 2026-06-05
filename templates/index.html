@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Organize your work</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+<div class="landing-shell">
+    <header class="landing-nav">
+        <a href="{{ url_for('index') }}" class="brand">TaskFlow</a>
+        <nav class="nav-links landing-links" aria-label="Landing navigation">
+            <a href="#features">Features</a>
+            <a href="#workflow">Workflow</a>
+            {% if 'user_id' in session %}
+            <a href="{{ url_for('home') }}">Dashboard</a>
+            {% endif %}
+        </nav>
+        <div class="nav-actions">
+            {% if 'user_id' in session %}
+            <a href="{{ url_for('home') }}" class="button button-primary">Open Dashboard</a>
+            {% else %}
+            <a href="{{ url_for('login') }}" class="button button-ghost">Login</a>
+            <a href="{{ url_for('register') }}" class="button button-primary">Get Started</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <main>
+        <section class="landing-hero" aria-label="TaskFlow overview">
+            <div class="hero-board-scene" aria-hidden="true">
+                <div class="scene-column">
+                    <span>To Do</span>
+                    <div class="scene-task wide"></div>
+                    <div class="scene-task"></div>
+                    <div class="scene-task short"></div>
+                </div>
+                <div class="scene-column">
+                    <span>In Progress</span>
+                    <div class="scene-task accent"></div>
+                    <div class="scene-task wide"></div>
+                </div>
+                <div class="scene-column">
+                    <span>Done</span>
+                    <div class="scene-task complete"></div>
+                    <div class="scene-task short complete"></div>
+                    <div class="scene-task complete"></div>
+                </div>
+            </div>
+            <div class="landing-hero-content">
+                <p class="eyebrow">Task boards for focused work</p>
+                <h1>TaskFlow</h1>
+                <p>
+                    Build project boards, break work into tasks, track priority and due dates,
+                    and keep every active project moving from one clear dashboard.
+                </p>
+                <div class="landing-actions">
+                    {% if 'user_id' in session %}
+                    <a href="{{ url_for('home') }}" class="button button-primary">Go to Dashboard</a>
+                    {% else %}
+                    <a href="{{ url_for('register') }}" class="button button-primary">Create Free Account</a>
+                    <a href="{{ url_for('login') }}" class="button button-secondary">Login</a>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+
+        <section class="landing-section" id="features">
+            <div class="section-heading">
+                <p class="eyebrow">What it does</p>
+                <h2>Everything you need to plan personal work and project tasks.</h2>
+            </div>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <h3>Organize boards</h3>
+                    <p>Create separate boards for each project with descriptions, quick labels, archive controls, and starred favorites.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Track tasks</h3>
+                    <p>Add tasks with priorities, descriptions, due dates, assignees, and status changes across To Do, In Progress, and Done.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Spot deadlines</h3>
+                    <p>Use backlog views to see overdue and upcoming work before small misses turn into noisy projects.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="landing-section workflow-band" id="workflow">
+            <div class="section-heading">
+                <p class="eyebrow">Workflow</p>
+                <h2>Plan, prioritize, move, and finish.</h2>
+            </div>
+            <div class="workflow-steps">
+                <div>
+                    <span>01</span>
+                    <h3>Create a board</h3>
+                    <p>Name the project and add context so every task has a home.</p>
+                </div>
+                <div>
+                    <span>02</span>
+                    <h3>Add tasks</h3>
+                    <p>Set priority, due date, owner, and a clear status.</p>
+                </div>
+                <div>
+                    <span>03</span>
+                    <h3>Keep momentum</h3>
+                    <p>Move cards through the board and review what needs attention next.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 TaskFlow. Plan work without signing in to preview the product.</p>
+    </footer>
+</div>
+</body>
+</html>

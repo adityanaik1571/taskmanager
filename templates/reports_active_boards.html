@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block aside %}
+<aside class="sidebar">
+    <p class="sidebar-title">Reports</p>
+    <a href="{{ url_for('reports_overview') }}" class="sidebar-link">Overview</a>
+    <a href="{{ url_for('reports_active_boards') }}" class="sidebar-link active">Active Boards</a>
+    <a href="{{ url_for('reports_my_tasks') }}" class="sidebar-link">My Tasks</a>
+    <a href="{{ url_for('reports_settings') }}" class="sidebar-link">Settings</a>
+</aside>
+{% endblock %}
+
+{% block main %}
+<main class="main-content">
+    <section class="page-header split-header">
+        <div>
+            <p class="eyebrow">Reports</p>
+            <h1>Active Boards</h1>
+            <p>Review every board that is still open and moving.</p>
+        </div>
+        <a href="{{ url_for('create_board') }}" class="button button-primary">Create Board</a>
+    </section>
+{% endblock %}
+
+{% block content %}
+    {% if board_stats %}
+    <section class="board-grid" aria-label="Active board report">
+        {% for item in board_stats %}
+        <article class="board-card">
+            <div>
+                <p class="card-kicker">{{ item.board.board_kicker }}</p>
+                <h2>{{ item.board.board_name }}</h2>
+                <p>{{ item.board.board_description }}</p>
+            </div>
+            <div class="stats-row">
+                <span><strong>{{ item.total_tasks }}</strong> Tasks</span>
+                <span><strong>{{ item.active_tasks }}</strong> Active</span>
+                <span><strong>{{ item.done_tasks }}</strong> Done</span>
+            </div>
+            <a href="{{ url_for('board', board_id=item.board.id) }}" class="button button-secondary">Open Board</a>
+        </article>
+        {% endfor %}
+    </section>
+    {% else %}
+    <section class="empty-state">
+        <h2>No active boards</h2>
+        <p>Create a board to start tracking project work.</p>
+        <a href="{{ url_for('create_board') }}" class="button button-primary">Create Board</a>
+    </section>
+    {% endif %}
+{% endblock %}

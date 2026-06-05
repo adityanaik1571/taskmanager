@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block aside %}
+<aside class="sidebar">
+    <p class="sidebar-title">Reports</p>
+    <a href="{{ url_for('reports_overview') }}" class="sidebar-link">Overview</a>
+    <a href="{{ url_for('reports_active_boards') }}" class="sidebar-link">Active Boards</a>
+    <a href="{{ url_for('reports_my_tasks') }}" class="sidebar-link active">My Tasks</a>
+    <a href="{{ url_for('reports_settings') }}" class="sidebar-link">Settings</a>
+</aside>
+{% endblock %}
+
+{% block main %}
+<main class="main-content">
+    <section class="page-header">
+        <p class="eyebrow">Reports</p>
+        <h1>My Tasks</h1>
+        <p>Tasks assigned to your account, sorted by due date.</p>
+    </section>
+{% endblock %}
+
+{% block content %}
+    {% if tasks %}
+    <section class="task-list">
+        {% for task in tasks %}
+        <article class="task-card compact-task-card">
+            <div class="task-card-header">
+                <div>
+                    <p class="card-kicker">{{ task.board.board_name }}</p>
+                    <h2>{{ task.task_title }}</h2>
+                </div>
+                <span class="priority priority-{{ task.priority.lower() }}">{{ task.priority }}</span>
+            </div>
+            <p>{{ task.description }}</p>
+            <p class="due-date">
+                Due:
+                {% if task.due_date %}
+                {{ task.due_date.strftime('%B %d %Y') }}
+                {% else %}
+                No due date
+                {% endif %}
+            </p>
+            <div class="task-actions">
+                <a href="{{ url_for('board', board_id=task.board_id) }}" class="button button-small button-secondary">Open Board</a>
+                <a href="{{ url_for('edit_task', task_id=task.id) }}" class="button button-small">Edit</a>
+            </div>
+        </article>
+        {% endfor %}
+    </section>
+    {% else %}
+    <section class="empty-state">
+        <h2>No assigned tasks</h2>
+        <p>Tasks assigned to you will appear here.</p>
+    </section>
+    {% endif %}
+{% endblock %}

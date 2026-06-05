@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block aside %}
+<aside class="sidebar">
+    <p class="sidebar-title">Reports</p>
+    <a href="{{ url_for('reports_overview') }}" class="sidebar-link">Overview</a>
+    <a href="{{ url_for('reports_active_boards') }}" class="sidebar-link">Active Boards</a>
+    <a href="{{ url_for('reports_my_tasks') }}" class="sidebar-link">My Tasks</a>
+    <a href="{{ url_for('reports_settings') }}" class="sidebar-link active">Settings</a>
+</aside>
+{% endblock %}
+
+{% block main %}
+<main class="main-content">
+    <section class="page-header">
+        <p class="eyebrow">Reports</p>
+        <h1>Settings</h1>
+        <p>View your account details and workspace totals.</p>
+    </section>
+{% endblock %}
+
+{% block content %}
+    <section class="settings-grid">
+        <article class="settings-panel">
+            <h2>Account</h2>
+            <div class="detail-row">
+                <span>Username</span>
+                <strong>{{ user.username }}</strong>
+            </div>
+            <div class="detail-row">
+                <span>Email</span>
+                <strong>{{ user.email }}</strong>
+            </div>
+            <a href="{{ url_for('logout') }}" class="button button-danger">Logout</a>
+        </article>
+        <article class="settings-panel">
+            <h2>Workspace</h2>
+            <div class="detail-row">
+                <span>Boards created</span>
+                <strong>{{ total_boards }}</strong>
+            </div>
+            <div class="detail-row">
+                <span>Assigned tasks</span>
+                <strong>{{ assigned_tasks }}</strong>
+            </div>
+            <a href="{{ url_for('home') }}" class="button button-secondary">Back to Dashboard</a>
+        </article>
+    </section>
+{% endblock %}

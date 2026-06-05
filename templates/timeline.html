@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block aside %}
+<aside class="sidebar">
+    <p class="sidebar-title">{{ board.board_name }}</p>
+    <a href="{{ url_for('board', board_id=board.id) }}" class="sidebar-link">Board</a>
+    <a href="{{ url_for('backlog', board_id=board.id) }}" class="sidebar-link">Backlog</a>
+    <a href="{{ url_for('timeline', board_id=board.id) }}" class="sidebar-link active">Timeline</a>
+</aside>
+{% endblock %}
+
+{% block main %}
+<main class="main-content">
+    <section class="page-header split-header">
+        <div>
+            <p class="eyebrow">Timeline</p>
+            <h1>{{ board.board_name }}</h1>
+            <p>Review tasks in deadline order and see what is coming next.</p>
+        </div>
+        <a href="{{ url_for('create_task', board_id=board.id) }}" class="button button-primary">Create Task</a>
+    </section>
+{% endblock %}
+
+{% block content %}
+    {% if timeline_tasks %}
+    <section class="timeline-list" aria-label="Task timeline">
+        {% for task in timeline_tasks %}
+        <article class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="task-card timeline-card">
+                <div class="task-card-header">
+                    <div>
+                        <p class="card-kicker">
+                            {% if task.due_date %}
+                            {{ task.due_date.strftime('%B %d %Y') }}
+                            {% else %}
+                            No due date
+                            {% endif %}
+                        </p>
+                        <h2>{{ task.task_title }}</h2>
+                    </div>
+                    <span class="priority priority-{{ task.priority.lower() }}">{{ task.priority }}</span>
+                </div>
+                <p>{{ task.description }}</p>
+                <div class="timeline-meta">
+                    <span>{{ task.status }}</span>
+                    {% if task.assigned_user %}
+                    <span>Assigned to {{ task.assigned_user.username }}</span>
+                    {% endif %}
+                </div>
+                <div class="task-actions">
+                    <a href="{{ url_for('edit_task', task_id=task.id) }}" class="button button-small">Edit</a>
+                    <form action="{{ url_for('move_task', task_id=task.id) }}" method="POST">
+                        <select name="status" class="status-select">
+                            <option disabled selected>Move Status</option>
+                            <option value="To Do">To Do</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Done">Done</option>
+                        </select>
+                        <button type="submit" class="button button-small button-secondary">Update</button>
+                    </form>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </section>
+    {% else %}
+    <section class="empty-state">
+        <h2>No timeline tasks yet</h2>
+        <p>Create tasks with due dates to build a timeline for this board.</p>
+        <a href="{{ url_for('create_task', board_id=board.id) }}" class="button button-primary">Create First Task</a>
+    </section>
+    {% endif %}
+{% endblock %}
